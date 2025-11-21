@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Task Manager</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+</head>
+
+<body>
+  <!-- All your same HTML content below -->
+  <!-- Main container -->
+  <div class="container">
+
+    <div class="header">
+      <div class="header-top">
+        <div>
+          <h1><i class="fas fa-tasks"></i> Student Task Manager</h1>
+          <p>Stay organized, stay ahead 📚</p>
+        </div>
+      </div>
+
+      <div class="stats-section">
+        <div class="stats-card"><h3>Total Tasks</h3><p id="totalTasks">0</p></div>
+        <div class="stats-card"><h3>Completed</h3><p id="completedTasks">0</p></div>
+        <div class="stats-card"><h3>Pending</h3><p id="pendingTasks">0</p></div>
+        <div class="stats-card"><h3>Progress</h3><p id="progressPercent">0%</p>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="add-task-section">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskTitle">Task Title *</label>
+            <input type="text" id="taskTitle" class="task-input" placeholder="Enter task title" required>
+          </div>
+
+          <div class="form-group">
+            <label for="taskCategory">Category *</label>
+            <select id="taskCategory" class="task-select">
+              <option value="Assignments">📝 Assignments</option>
+              <option value="Exams">📖 Exams</option>
+              <option value="Projects">💼 Projects</option>
+              <option value="Personal">🎯 Personal</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskPriority">Priority *</label>
+            <select id="taskPriority" class="task-select">
+              <option value="high">🔴 High Priority</option>
+              <option value="medium">🟡 Medium Priority</option>
+              <option value="low">🟢 Low Priority</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="taskDeadline">Deadline *</label>
+            <input type="datetime-local" id="taskDeadline" class="task-input">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="taskNotes">Notes (Optional)</label>
+          <textarea id="taskNotes" class="task-textarea"
+            placeholder="Add any additional notes..."></textarea>
+        </div>
+
+        <button class="add-btn" id="addTaskBtn">
+          <i class="fas fa-plus"></i> Add Task
+        </button>
+      </div>
+
+      <div class="search-filter-section">
+        <div class="search-box">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="searchInput" class="search-input"
+            placeholder="Search tasks by title, category, or notes...">
+        </div>
+      </div>
+
+      <div class="tasks-container" id="tasksContainer">
+        <div class="empty-state">
+          <i class="fas fa-clipboard-list"></i>
+          <h3>No tasks yet</h3>
+          <p>Add your first task to get started! 🚀</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Task Modal -->
+  <div class="modal" id="editModal">
+    <!-- Same modal code (unchanged) -->
+  </div>
+
+  <!-- External JS -->
+  <script src="first.js"></script>
+</body>
+</html>
